@@ -18,6 +18,7 @@ namespace KeyPayV2.Au.Models.DeductionCategories
         [JsonConverter(typeof(StringEnumConverter))]
         public DeductionCategoryPaymentSummaryClassification PaymentSummaryClassification { get; set; }
         public bool IsResc { get; set; }
+        public bool IsNameReadOnly { get; set; }
         public int Id { get; set; }
         public string Name { get; set; }
         [JsonConverter(typeof(StringEnumConverter))]
