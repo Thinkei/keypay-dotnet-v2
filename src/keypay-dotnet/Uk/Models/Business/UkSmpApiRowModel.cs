@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
 using KeyPayV2.Uk.Models.Common;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json;
 using KeyPayV2.Uk.Enums;
 
 namespace KeyPayV2.Uk.Models.Business
@@ -18,6 +20,8 @@ namespace KeyPayV2.Uk.Models.Business
         public DateTime? PrevSmpEndDate { get; set; }
         public decimal? AverageWeeklyEarningsOverride { get; set; }
         public decimal? EmployerPensionProtection { get; set; }
+        [JsonConverter(typeof(StringEnumConverter))]
+        public SmpCalculationTypeEnum CalculationType { get; set; }
         public int? DaysPaid { get; set; }
         public int? PayRunId { get; set; }
         public decimal? Earnings { get; set; }

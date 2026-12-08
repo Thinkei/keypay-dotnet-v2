@@ -17,6 +17,8 @@ namespace KeyPayV2.Au.Functions
     {
         AuContractorUnstructuredModel CreateOrUpdateContractor(int businessId, AuContractorUnstructuredModel model);
         Task<AuContractorUnstructuredModel> CreateOrUpdateContractorAsync(int businessId, AuContractorUnstructuredModel model, CancellationToken cancellationToken = default);
+        AuContractorUnstructuredModel CreateOrUpdateContractor(int businessId, AuContractorUnstructuredModel model, CreateOrUpdateContractorQueryModel request);
+        Task<AuContractorUnstructuredModel> CreateOrUpdateContractorAsync(int businessId, AuContractorUnstructuredModel model, CreateOrUpdateContractorQueryModel request, CancellationToken cancellationToken = default);
         AuContractorUnstructuredModel GetContractorByIdentifier(int businessId, int contractorId);
         Task<AuContractorUnstructuredModel> GetContractorByIdentifierAsync(int businessId, int contractorId, CancellationToken cancellationToken = default);
         AuContractorUnstructuredModel UpdateContractor(int businessId, int contractorId, AuContractorUnstructuredModel model);
@@ -40,6 +42,9 @@ namespace KeyPayV2.Au.Functions
         /// <p>
         ///             If reporting dimensions are enabled for the business, add primary reporting dimension values using "|" as a separator between values.
         ///             </p>
+        /// <p>
+        ///             Where supported, passing matchType None creates a new record without matching against existing contractors.
+        ///             </p>
         /// </remarks>
         public AuContractorUnstructuredModel CreateOrUpdateContractor(int businessId, AuContractorUnstructuredModel model)
         {
@@ -56,10 +61,51 @@ namespace KeyPayV2.Au.Functions
         /// <p>
         ///             If reporting dimensions are enabled for the business, add primary reporting dimension values using "|" as a separator between values.
         ///             </p>
+        /// <p>
+        ///             Where supported, passing matchType None creates a new record without matching against existing contractors.
+        ///             </p>
         /// </remarks>
         public Task<AuContractorUnstructuredModel> CreateOrUpdateContractorAsync(int businessId, AuContractorUnstructuredModel model, CancellationToken cancellationToken = default)
         {
             return ApiRequestAsync<AuContractorUnstructuredModel,AuContractorUnstructuredModel>($"/business/{businessId}/contractor", model, Method.Post, cancellationToken);
+        }
+
+        /// <summary>
+        /// Create or update contractor
+        /// </summary>
+        /// <remarks>
+        /// <p>If an ID is passed or an existing contractor is matched, it will
+        ///             be updated. Otherwise a new record will be created. 
+        ///             </p>
+        /// <p>
+        ///             If reporting dimensions are enabled for the business, add primary reporting dimension values using "|" as a separator between values.
+        ///             </p>
+        /// <p>
+        ///             Where supported, passing matchType None creates a new record without matching against existing contractors.
+        ///             </p>
+        /// </remarks>
+        public AuContractorUnstructuredModel CreateOrUpdateContractor(int businessId, AuContractorUnstructuredModel model, CreateOrUpdateContractorQueryModel request)
+        {
+            return ApiRequest<AuContractorUnstructuredModel,AuContractorUnstructuredModel>($"/business/{businessId}/contractor{ToQueryString("matchType=" + request.MatchType)}", model, Method.Post);
+        }
+
+        /// <summary>
+        /// Create or update contractor
+        /// </summary>
+        /// <remarks>
+        /// <p>If an ID is passed or an existing contractor is matched, it will
+        ///             be updated. Otherwise a new record will be created. 
+        ///             </p>
+        /// <p>
+        ///             If reporting dimensions are enabled for the business, add primary reporting dimension values using "|" as a separator between values.
+        ///             </p>
+        /// <p>
+        ///             Where supported, passing matchType None creates a new record without matching against existing contractors.
+        ///             </p>
+        /// </remarks>
+        public Task<AuContractorUnstructuredModel> CreateOrUpdateContractorAsync(int businessId, AuContractorUnstructuredModel model, CreateOrUpdateContractorQueryModel request, CancellationToken cancellationToken = default)
+        {
+            return ApiRequestAsync<AuContractorUnstructuredModel,AuContractorUnstructuredModel>($"/business/{businessId}/contractor{ToQueryString("matchType=" + request.MatchType)}", model, Method.Post, cancellationToken);
         }
 
         /// <summary>
