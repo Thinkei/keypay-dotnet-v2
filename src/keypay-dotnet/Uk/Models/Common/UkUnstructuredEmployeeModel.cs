@@ -10,6 +10,7 @@ namespace KeyPayV2.Uk.Models.Common
 {
     public class UkUnstructuredEmployeeModel
     {
+        public decimal? HoursPerDay { get; set; }
         public string NationalInsuranceNumber { get; set; }
         public string TaxCode { get; set; }
         public string IsCompanyDirector { get; set; }
