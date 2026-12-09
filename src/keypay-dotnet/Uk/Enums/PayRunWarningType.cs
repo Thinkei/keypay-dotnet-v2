@@ -112,6 +112,7 @@ namespace KeyPayV2.Uk.Enums
         TieredLslCompletedBlocksLeftover,
         CpfInputDivergenceUnfinalisedPayRun,
         CpfInputDivergenceFinalisedPayRun,
-        SsaClosurePayRunWarning
+        SsaClosurePayRunWarning,
+        Age75WithVoluntarySuper
     }
 }
