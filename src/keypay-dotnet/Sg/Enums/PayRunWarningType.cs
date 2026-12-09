@@ -113,6 +113,9 @@ namespace KeyPayV2.Sg.Enums
         CpfInputDivergenceUnfinalisedPayRun,
         CpfInputDivergenceFinalisedPayRun,
         SsaClosurePayRunWarning,
-        Age75WithVoluntarySuper
+        Age75WithVoluntarySuper,
+        MyPcbCalculatedWithPreviousYearFigures,
+        MyTaxReliefGroupLimitExceeded,
+        MyRecurringTaxReliefChangedLine
     }
 }

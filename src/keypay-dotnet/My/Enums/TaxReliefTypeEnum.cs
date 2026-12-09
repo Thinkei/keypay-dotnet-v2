@@ -40,6 +40,10 @@ namespace KeyPayV2.My.Enums
         InterventionExpenditureForADHDAndGDDAndOtherLearningDisabilities,
         FullMedicalExaminationForParents,
         DentalExaminationAndTreatment,
-        InterestPaymentFirstResidentialHomeLoan
+        InterestPaymentFirstResidentialHomeLoan,
+        PostnatalCare,
+        EducationFeesTvet,
+        EducationFeesNonWorkAndChildrenClasses,
+        Lindung
     }
 }
