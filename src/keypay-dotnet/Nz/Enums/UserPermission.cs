@@ -26,6 +26,8 @@ namespace KeyPayV2.Nz.Enums
         ViewEmployeeDetails,
         EditBasicEmployeeDetails,
         EditAllEmployeeDetails,
-        EmployeeNotes
+        EmployeeNotes,
+        ViewTotalRemunerationPackage,
+        EditTotalRemunerationPackage
     }
 }
